@@ -67,6 +67,7 @@ export class PulseGlassApp {
   private tourStepIdx = 0;
   private tourAutoPlaying = false;
   private tourTimer: ReturnType<typeof setTimeout> | null = null;
+  private videoModalOpen = false;
   private refreshInFlight = false;
   private hudZoom: '1x' | '1.35x' = '1x';
 
@@ -206,6 +207,13 @@ export class PulseGlassApp {
 
   private bindGlobalKeyboard(): void {
     window.addEventListener('keydown', (e) => {
+      if (this.videoModalOpen) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          this.setVideoModalOpen(false);
+        }
+        return;
+      }
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -297,6 +305,7 @@ export class PulseGlassApp {
           </div>
           <div class="pg-top-actions">
             <div id="pg-status-badges" class="pg-badges"></div>
+            <button type="button" id="pg-video-btn" class="pg-btn pg-btn-video">🎬 60s Video Demo</button>
             <button type="button" id="pg-tour-btn" class="pg-btn pg-btn-primary">▶ 60s Judge Tour</button>
             <a href="./judge-brief.html" target="_blank" rel="noopener" class="pg-btn pg-btn-ghost">1-Page Judge Brief ↗</a>
           </div>
@@ -368,6 +377,27 @@ export class PulseGlassApp {
           <span>Built for <strong>Heads Up: Even Realities Hackathon</strong> — Tracks: Crypto &amp; DeFi · Exchanges &amp; Stocks · Best Telegram Integration</span>
           <span>SDK: <code>@evenrealities/even_hub_sdk@0.0.16</code> · Live APIs: Hyperliquid Mainnet + Polymarket Gamma (Zero Keys)</span>
         </footer>
+
+        <div id="pg-video-modal" class="pg-modal-backdrop pg-hidden" role="dialog" aria-modal="true" aria-labelledby="pg-video-modal-title">
+          <div class="pg-modal">
+            <div class="pg-modal-head">
+              <div>
+                <h2 id="pg-video-modal-title" class="pg-modal-title">🎬 PulseGlass G2 — 60s HD Video Demo</h2>
+                <p class="pg-modal-sub">Live Hyperliquid Perps · Polymarket Odds · Signed Action Ledger · Telegram Dispatch · Even Hub SDK</p>
+              </div>
+              <div class="pg-inline-btns">
+                <a href="./demo.mp4" target="_blank" rel="noopener" class="pg-btn pg-btn-xs pg-btn-ghost">Open demo.mp4 ↗</a>
+                <button type="button" id="pg-video-close" class="pg-btn pg-btn-xs" aria-label="Close video modal">✕ Close</button>
+              </div>
+            </div>
+            <div class="pg-video-wrap">
+              <video id="pg-demo-video" class="pg-video-player" controls playsinline preload="metadata" poster="./demo-poster.png">
+                <source src="./demo.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video. <a href="./demo.mp4">Download demo.mp4</a>.
+              </video>
+            </div>
+          </div>
+        </div>
       </div>
     `;
 
@@ -375,7 +405,33 @@ export class PulseGlassApp {
     this.wireStaticEvents();
   }
 
+  private setVideoModalOpen(open: boolean): void {
+    this.videoModalOpen = open;
+    const modal = this.root.querySelector<HTMLElement>('#pg-video-modal');
+    const video = this.root.querySelector<HTMLVideoElement>('#pg-demo-video');
+    if (modal) {
+      modal.classList.toggle('pg-hidden', !open);
+    }
+    if (!open && video) {
+      video.pause();
+    }
+  }
+
   private wireStaticEvents(): void {
+    this.root.querySelector('#pg-video-btn')?.addEventListener('click', () => {
+      this.setVideoModalOpen(true);
+    });
+
+    this.root.querySelector('#pg-video-close')?.addEventListener('click', () => {
+      this.setVideoModalOpen(false);
+    });
+
+    this.root.querySelector('#pg-video-modal')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        this.setVideoModalOpen(false);
+      }
+    });
+
     this.root.querySelector('#pg-tour-btn')?.addEventListener('click', () => {
       if (this.tourOpen) {
         this.stopTourAutoPlay();

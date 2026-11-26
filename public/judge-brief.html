@@ -119,6 +119,37 @@
         color: var(--ink);
         border: 1px solid var(--border);
       }
+      .video-card {
+        margin-bottom: 14px;
+      }
+      .video-player {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 8px;
+        background: #050a07;
+        border: 1px solid var(--border);
+      }
+      .video-meta {
+        margin-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .video-meta a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .print-only-url {
+        display: none;
+        font-size: 0.8rem;
+      }
       @media (max-width: 720px) {
         body { padding: 10px; }
         .sheet { padding: 14px; }
@@ -128,7 +159,8 @@
       @media print {
         body { padding: 0; }
         .sheet { border: none; padding: 0; }
-        .actions { display: none; }
+        .actions, .video-player { display: none; }
+        .print-only-url { display: block; }
       }
     </style>
   </head>
@@ -220,6 +252,21 @@ Polymarket Gamma API    ──┼─▶ Normalizers + Snapshot Fallback
         </section>
       </div>
 
+      <section class="card video-card">
+        <h2>🎬 60-Second HD Video Demo</h2>
+        <video class="video-player" controls playsinline preload="metadata" poster="./demo-poster.png">
+          <source src="./demo.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video. <a href="./demo.mp4">Watch demo.mp4</a>.
+        </video>
+        <div class="video-meta">
+          <span>Full silent-ready walkthrough: Live Hyperliquid Perps, Polymarket Odds Radar, Signed Action Ledger, Telegram Dispatch &amp; Even Hub SDK Inspector.</span>
+          <a href="./demo.mp4" target="_blank" rel="noopener">Direct MP4 (demo.mp4) ↗</a>
+        </div>
+        <div class="print-only-url">
+          Watch HD Demo Video: <code>https://andreyjackkali.github.io/pulseglass-g2/demo.mp4</code>
+        </div>
+      </section>
+
       <section class="card">
         <h2>30-Second Judge Reproduction</h2>
         <ol>
@@ -232,6 +279,7 @@ Polymarket Gamma API    ──┼─▶ Normalizers + Snapshot Fallback
 
       <div class="actions">
         <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+        <a class="btn btn-out" href="./demo.mp4" target="_blank" rel="noopener">🎬 Open demo.mp4 ↗</a>
         <a class="btn btn-out" href="./">← Back to PulseGlass G2 App</a>
       </div>
     </article>

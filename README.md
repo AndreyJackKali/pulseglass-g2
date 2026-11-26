@@ -8,7 +8,23 @@ Built for **Heads Up: Even Realities Hackathon (DoraHacks)** targeting:
 - **Bonus Bounty: Best Telegram Integration**
 
 Live Demo: **https://andreyjackkali.github.io/pulseglass-g2/**  
+60s HD Video Demo: **https://andreyjackkali.github.io/pulseglass-g2/demo.mp4**  
 1-Page Printable Judge Brief: **https://andreyjackkali.github.io/pulseglass-g2/judge-brief.html**
+
+---
+
+## 🎬 60-Second HD Video Demo
+
+[![PulseGlass G2 — 60s HD Video Demo](./public/demo-poster.png)](https://andreyjackkali.github.io/pulseglass-g2/demo.mp4)
+
+> **Direct MP4:** https://andreyjackkali.github.io/pulseglass-g2/demo.mp4  
+> Click the poster above (or press **🎬 60s Video Demo** inside the live app) to watch the full silent-ready HD walkthrough:
+> - **0:00–0:08** — Live Hyperliquid + Polymarket status, `576×288` 4-bit phosphor-green G2 HUD & honest Even Hub SDK / Emulator badge
+> - **0:08–0:18** — Screen 1 (`Perp Pulse`): `BTC → ETH → SOL → HYPE` cycling, `240×80` 4-bit sparkline, `Double-Tap` inline G2 micro-confirm overlay
+> - **0:18–0:28** — Screen 2 (`Odds Radar`): Polymarket Gamma live markets, 4-bit probability gauge, `Double-Tap` Pin & Watch `+5%`
+> - **0:28–0:38** — Screen 3 (`Action Queue & Signed Ledger`): `Double-Tap` deterministic `PG2-` receipt signing + live paper PnL
+> - **0:38–0:48** — Screen 4 (`Telegram Dispatch` Bonus Bounty): template cycling, lens preview, `t.me/share/url` & local-only Bot API
+> - **0:48–0:56** — `Even Hub SDK` inspector (`@evenrealities/even_hub_sdk@0.0.16`, `validateEvenHubPageContainer()`, native `Sys_ItemEvent` injection) & 1-Page Judge Brief
 
 ---
 
