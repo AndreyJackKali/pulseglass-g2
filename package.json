@@ -1,0 +1,22 @@
+{
+  "name": "pulseglass-g2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PulseGlass G2 — Glanceable Crypto, DeFi & Prediction Markets HUD for Even Realities G2 Smart Glasses",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "0.0.16"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.9"
+  }
+}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseGlass G2 — Printable 1-Page Judge Brief</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #0c1410;
+        --muted: #4b5d54;
+        --accent: #0f7a3a;
+        --border: #d5e2da;
+        --panel: #f4faf6;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.42;
+      }
+      .sheet {
+        max-width: 920px;
+        margin: 0 auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px 26px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      h1 { margin: 0; font-size: 1.45rem; }
+      .sub { margin: 3px 0 0; color: var(--muted); font-size: 0.88rem; }
+      .meta { text-align: right; font-size: 0.8rem; color: var(--muted); }
+      .meta strong { color: var(--ink); }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .card {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        border-radius: 8px;
+        padding: 12px 14px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 0.95rem;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      pre {
+        margin: 0;
+        padding: 10px;
+        border-radius: 6px;
+        background: #07100b;
+        color: #62ff9a;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 5px 6px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th { color: var(--muted); font-weight: 700; }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.75rem;
+        background: #e9f3ed;
+        padding: 1px 4px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      ol { margin: 0; padding-left: 18px; font-size: 0.82rem; }
+      li { margin-bottom: 4px; }
+      .actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 6px;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.82rem;
+        border: none;
+        cursor: pointer;
+      }
+      .btn-out {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+      @media (max-width: 720px) {
+        body { padding: 10px; }
+        .sheet { padding: 14px; }
+        .grid { grid-template-columns: 1fr; }
+        .meta { text-align: left; }
+      }
+      @media print {
+        body { padding: 0; }
+        .sheet { border: none; padding: 0; }
+        .actions { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="sheet">
+      <header>
+        <div>
+          <h1>PulseGlass G2 — 1-Page Judge Brief</h1>
+          <p class="sub">Glanceable 576×288 Monochrome Green Smart-Glasses HUD for Crypto Perps, Prediction Markets &amp; Telegram Dispatch</p>
+        </div>
+        <div class="meta">
+          <div><strong>Hackathon:</strong> Heads Up: Even Realities (DoraHacks)</div>
+          <div><strong>Tracks:</strong> Track 02 Crypto &amp; DeFi · Track 03 Exchanges &amp; Stocks · Telegram Bounty</div>
+          <div><strong>SDK:</strong> <code>@evenrealities/even_hub_sdk@0.0.16</code></div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>System Architecture</h2>
+          <pre>Hyperliquid Mainnet API ──┐
+Polymarket Gamma API    ──┼─▶ Normalizers + Snapshot Fallback
+                          ▼
+             Gesture State Machine (Pure TS)
+      (TAP / 2xTAP / SWIPE / HOLD / MENU_ACTION)
+            ▲                         │
+            │                         ▼
+  Even R1 Ring / Temple      4-Bit Green Renderer
+  (onEvenHubEvent + Web)     (576×288 HUD + 240×80 Img)
+                                      │
+          ┌───────────────────────────┼──────────────────────────┐
+          ▼                           ▼                          ▼
+  Even Hub SDK Bridge        Signed Action Ledger        Telegram Dispatch
+  createStartUpPageContainer Deterministic PG2 Hash      Bot API / t.me/share
+  textContainerUpgrade       Paper Hedge Mark-to-Mkt     Local-only Token
+  updateImageRawData (4-bit) localStorage Persistence    Zero-Config Link</pre>
+        </section>
+
+        <section class="card">
+          <h2>Even Hub SDK API Map (v0.0.16)</h2>
+          <table>
+            <thead>
+              <tr><th>SDK Call</th><th>How PulseGlass G2 Uses It</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>waitForEvenAppBridge()</code></td><td>Connects when <code>flutter_inappwebview</code> is present; else Web G2 Emulator.</td></tr>
+              <tr><td><code>validateEvenHubPageContainer()</code></td><td>Validates unique <code>zOrderIndex</code> (1..4), single <code>isEventCapture:1</code>, menu &amp; brightness.</td></tr>
+              <tr><td><code>createStartUpPageContainer()</code></td><td>Boots 3 text containers + 1 <code>240×80</code> image container + 4-item contextual menu.</td></tr>
+              <tr><td><code>textContainerUpgrade()</code></td><td>Fast incremental text refresh for live ticks, alerts, and receipts.</td></tr>
+              <tr><td><code>rebuildPageContainer()</code></td><td>Full layout rebuild on screen switches.</td></tr>
+              <tr><td><code>updateImageRawData()</code></td><td>Pushes 16-level (4-bit) <code>240×80</code> sparkline &amp; odds gauge byte arrays.</td></tr>
+              <tr><td><code>onEvenHubEvent()</code></td><td>Maps <code>OsEventTypeList</code> + <code>EventSourceType</code> (Ring/L/R) &amp; <code>menuItemClickEvent</code>.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>G2 Gesture Cheat Sheet</h2>
+          <table>
+            <thead>
+              <tr><th>Input (Ring / Temple / Key)</th><th>Behavior on G2 HUD</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Swipe ↑ / ↓</strong> (<code>↑ / ↓</code>)</td><td>Cycle 4 HUD screens: Perp Pulse, Odds Radar, Action Queue, Telegram.</td></tr>
+              <tr><td><strong>Tap</strong> (<code>Space / Enter</code>)</td><td>Next perp asset / Next Polymarket / Next queued action / Next TG template.</td></tr>
+              <tr><td><strong>Double-Tap</strong> (<code>D</code>)</td><td>Arm Hedge/Alert overlay → Sign &amp; Execute receipt → Dispatch to Telegram.</td></tr>
+              <tr><td><strong>Long-Press</strong> (<code>L</code>)</td><td>Cancel confirm overlay / Dismiss action item / Reset to top asset.</td></tr>
+              <tr><td><strong>Menu / Switch</strong> (<code>Tab</code>)</td><td>Jump directly via SDK contextual <code>MenuItemClickEvent</code> (#1..#4).</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>Honest Real vs. Simulated Matrix</h2>
+          <table>
+            <thead>
+              <tr><th>Capability</th><th>Status</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Hyperliquid &amp; Polymarket Data</td><td><strong>REAL LIVE</strong></td><td>Direct browser fetch to public mainnet APIs + labeled 2026-11-26 fallback.</td></tr>
+              <tr><td>Even Hub SDK Integration</td><td><strong>REAL SDK</strong></td><td>Imports <code>@evenrealities/even_hub_sdk@0.0.16</code>; validated containers &amp; live bridge calls.</td></tr>
+              <tr><td>G2 576×288 4-Bit Display</td><td><strong>EMULATED IN WEB</strong></td><td>Exact 1:1 16-level phosphor green optical canvas when outside Even App WebView.</td></tr>
+              <tr><td>Hedge / Alert Execution</td><td><strong>PAPER LEDGER</strong></td><td>Zero-custody paper execution with deterministic <code>PG2-</code> receipt hash &amp; live mark PnL.</td></tr>
+              <tr><td>Telegram Dispatch</td><td><strong>REAL</strong></td><td>Real <code>api.telegram.org/sendMessage</code> with user's local token OR zero-config <code>t.me/share/url</code>.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>30-Second Judge Reproduction</h2>
+        <ol>
+          <li>Open the live app and click <strong>▶ 60s Judge Tour</strong> in the top-right bar to watch all 4 screens, 4-bit green sparklines, micro-confirm overlays, receipt signing, and Telegram dispatch execute automatically.</li>
+          <li>Press <strong>Space</strong> (Tap) to cycle live Hyperliquid perps (BTC, ETH, SOL, HYPE, ARB, DOGE), then press <strong>D</strong> twice (Double-Tap) to arm a delta-neutral short hedge and jump into Screen 3 (Action Queue).</li>
+          <li>Press <strong>D</strong> on Action Queue to sign a deterministic <code>PG2-</code> receipt and inspect live paper PnL in the <strong>Signed Ledger</strong> tab.</li>
+          <li>Open the <strong>Even Hub SDK</strong> tab to inject native <code>Sys_ItemEvent</code> / <code>MenuItemClickEvent</code> payloads and inspect live <code>validateEvenHubPageContainer()</code> telemetry, or open <strong>Telegram</strong> to send a digest via <code>t.me/share</code> or your own Bot Token.</li>
+        </ol>
+      </section>
+
+      <div class="actions">
+        <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+        <a class="btn btn-out" href="./">← Back to PulseGlass G2 App</a>
+      </div>
+    </article>
+  </body>
+</html>
