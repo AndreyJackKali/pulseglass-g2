@@ -8,23 +8,23 @@ Built for **Heads Up: Even Realities Hackathon (DoraHacks)** targeting:
 - **Bonus Bounty: Best Telegram Integration**
 
 Live Demo: **https://andreyjackkali.github.io/pulseglass-g2/**  
-60s HD Video Demo: **https://andreyjackkali.github.io/pulseglass-g2/demo.mp4**  
+Live Narrated HD Demo Video (2m 14s): **https://andreyjackkali.github.io/pulseglass-g2/demo.mp4**  
 1-Page Printable Judge Brief: **https://andreyjackkali.github.io/pulseglass-g2/judge-brief.html**
 
 ---
 
-## 🎬 60-Second HD Video Demo
+## 🎬 Live Narrated HD Demo Video (2m 14s)
 
-[![PulseGlass G2 — 60s HD Video Demo](./public/demo-poster.png)](https://andreyjackkali.github.io/pulseglass-g2/demo.mp4)
+[![PulseGlass G2 — Live Narrated HD Demo Video](./public/demo-poster.png)](https://andreyjackkali.github.io/pulseglass-g2/demo.mp4)
 
 > **Direct MP4:** https://andreyjackkali.github.io/pulseglass-g2/demo.mp4  
-> Click the poster above (or press **🎬 60s Video Demo** inside the live app) to watch the full silent-ready HD walkthrough:
-> - **0:00–0:08** — Live Hyperliquid + Polymarket status, `576×288` 4-bit phosphor-green G2 HUD & honest Even Hub SDK / Emulator badge
-> - **0:08–0:18** — Screen 1 (`Perp Pulse`): `BTC → ETH → SOL → HYPE` cycling, `240×80` 4-bit sparkline, `Double-Tap` inline G2 micro-confirm overlay
-> - **0:18–0:28** — Screen 2 (`Odds Radar`): Polymarket Gamma live markets, 4-bit probability gauge, `Double-Tap` Pin & Watch `+5%`
-> - **0:28–0:38** — Screen 3 (`Action Queue & Signed Ledger`): `Double-Tap` deterministic `PG2-` receipt signing + live paper PnL
-> - **0:38–0:48** — Screen 4 (`Telegram Dispatch` Bonus Bounty): template cycling, lens preview, `t.me/share/url` & local-only Bot API
-> - **0:48–0:56** — `Even Hub SDK` inspector (`@evenrealities/even_hub_sdk@0.0.16`, `validateEvenHubPageContainer()`, native `Sys_ItemEvent` injection) & 1-Page Judge Brief
+> Click the poster above (or press **🎬 Live Demo Video** inside the live app) to watch the full narrated live-simulator walkthrough:
+> - **0:00–0:16** — **One Real Moment:** Stepping away from your desk for coffee while live Hyperliquid funding spikes & Polymarket odds move — shown immediately on the running live simulator
+> - **0:16–0:41** — **Live Hyperliquid Mainnet Perps:** Real-time `BTC → ETH → SOL → HYPE` cycling on the `576×288` 4-bit green G2 lens, `240×80` 4-bit sparklines, and R1 Ring `Double-Tap` inline hedge confirmation
+> - **0:41–0:53** — **Live Polymarket Gamma Odds Radar:** Top-volume prediction markets, 4-bit probability gauge, and `Double-Tap` Pin & `+5%` Threshold Watch
+> - **0:53–1:12** — **Start-to-Finish Hands-Free Execution:** Ring `Double-Tap` signs a deterministic cryptographic `PG2-` receipt with live mark-to-market paper PnL, then dispatches the signed digest straight to Telegram
+> - **1:12–1:46** — **Step-by-Step Account Setup:** Live walkthrough of **🔗 Connect Account** — Step 1 (Telegram BotFather Token + Chat ID stored locally only, or zero-config `t.me/share`) & Step 2 (Even Hub SDK BLE bridge via `waitForEvenAppBridge()` + live SDK handshake verification)
+> - **1:46–2:14** — **Beyond Even AI:** Even AI only answers passive voice prompts, whereas PulseGlass G2 continuously monitors live Hyperliquid funding & Polymarket odds in the background, streams deterministic threshold alerts to your `576×288` G2 lens, and lets you sign cryptographic action receipts to Telegram with a ring double-tap — completely hands-free.
 
 ---
 

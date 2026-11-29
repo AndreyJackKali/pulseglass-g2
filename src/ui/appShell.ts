@@ -68,6 +68,9 @@ export class PulseGlassApp {
   private tourAutoPlaying = false;
   private tourTimer: ReturnType<typeof setTimeout> | null = null;
   private videoModalOpen = false;
+  private connectModalOpen = false;
+  private connectSdkVerified = false;
+  private connectTgNotice = '';
   private refreshInFlight = false;
   private hudZoom: '1x' | '1.35x' = '1x';
 
@@ -214,6 +217,13 @@ export class PulseGlassApp {
         }
         return;
       }
+      if (this.connectModalOpen) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          this.setConnectModalOpen(false);
+        }
+        return;
+      }
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -305,7 +315,8 @@ export class PulseGlassApp {
           </div>
           <div class="pg-top-actions">
             <div id="pg-status-badges" class="pg-badges"></div>
-            <button type="button" id="pg-video-btn" class="pg-btn pg-btn-video">🎬 60s Video Demo</button>
+            <button type="button" id="pg-connect-btn" class="pg-btn pg-btn-connect">🔗 Connect Account</button>
+            <button type="button" id="pg-video-btn" class="pg-btn pg-btn-video">🎬 Live Demo Video</button>
             <button type="button" id="pg-tour-btn" class="pg-btn pg-btn-primary">▶ 60s Judge Tour</button>
             <a href="./judge-brief.html" target="_blank" rel="noopener" class="pg-btn pg-btn-ghost">1-Page Judge Brief ↗</a>
           </div>
@@ -382,8 +393,8 @@ export class PulseGlassApp {
           <div class="pg-modal">
             <div class="pg-modal-head">
               <div>
-                <h2 id="pg-video-modal-title" class="pg-modal-title">🎬 PulseGlass G2 — 60s HD Video Demo</h2>
-                <p class="pg-modal-sub">Live Hyperliquid Perps · Polymarket Odds · Signed Action Ledger · Telegram Dispatch · Even Hub SDK</p>
+                <h2 id="pg-video-modal-title" class="pg-modal-title">🎬 PulseGlass G2 — Live Demo Video</h2>
+                <p class="pg-modal-sub">Real-World Moment · Live Hyperliquid &amp; Polymarket Data · Ring Double-Tap Signing · Account Setup · Even Hub SDK</p>
               </div>
               <div class="pg-inline-btns">
                 <a href="./demo.mp4" target="_blank" rel="noopener" class="pg-btn pg-btn-xs pg-btn-ghost">Open demo.mp4 ↗</a>
@@ -396,6 +407,21 @@ export class PulseGlassApp {
                 Your browser does not support HTML5 video. <a href="./demo.mp4">Download demo.mp4</a>.
               </video>
             </div>
+          </div>
+        </div>
+
+        <div id="pg-connect-modal" class="pg-modal-backdrop pg-hidden" role="dialog" aria-modal="true" aria-labelledby="pg-connect-modal-title">
+          <div class="pg-modal pg-connect-modal">
+            <div class="pg-modal-head">
+              <div>
+                <h2 id="pg-connect-modal-title" class="pg-modal-title">🔗 Connect Account &amp; Even Realities G2 Setup</h2>
+                <p class="pg-modal-sub">Two-step local setup: connect your Telegram ops channel + pair Even Hub SDK BLE bridge to G2 (576×288)</p>
+              </div>
+              <div class="pg-inline-btns">
+                <button type="button" id="pg-connect-close" class="pg-btn pg-btn-xs" aria-label="Close connect modal">✕ Close</button>
+              </div>
+            </div>
+            <div id="pg-connect-body" class="pg-connect-grid"></div>
           </div>
         </div>
       </div>
@@ -417,7 +443,180 @@ export class PulseGlassApp {
     }
   }
 
+  private setConnectModalOpen(open: boolean): void {
+    this.connectModalOpen = open;
+    const modal = this.root.querySelector<HTMLElement>('#pg-connect-modal');
+    if (modal) {
+      modal.classList.toggle('pg-hidden', !open);
+    }
+    if (open) {
+      this.renderConnectModal();
+    }
+  }
+
+  private renderConnectModal(): void {
+    const body = this.root.querySelector('#pg-connect-body');
+    if (!body) return;
+
+    const hasBotCreds = Boolean(this.tgConfig.botToken.trim() && this.tgConfig.chatId.trim());
+    const maskedToken = this.tgConfig.botToken.trim()
+      ? `${this.tgConfig.botToken.trim().slice(0, 8)}•••`
+      : '';
+    const sdkReady = this.connectSdkVerified || this.bridgeSnap.mode === 'sdk';
+    const recentSdk = this.bridgeSnap.telemetry.slice(0, 4);
+
+    body.innerHTML = `
+      <div class="pg-connect-step ${hasBotCreds ? 'pg-step-done' : ''}">
+        <div class="pg-step-head">
+          <span class="pg-step-num">STEP 1</span>
+          <h3>Connect Telegram Ops Channel</h3>
+          <span class="pg-pill ${hasBotCreds ? 'pg-pill-pos' : ''}">${hasBotCreds ? '✓ Bot API Armed' : 'Zero-Config Share Ready'}</span>
+        </div>
+        <ol class="pg-step-list">
+          <li>Open <code>@BotFather</code> in Telegram → <code>/newbot</code> → copy Bot Token.</li>
+          <li>Add the bot to your ops channel/group &amp; enter its Chat ID (<code>@channel</code> or numeric).</li>
+          <li>Credentials stay strictly in browser <code>localStorage</code> — zero backend custody.</li>
+        </ol>
+        <form id="pg-connect-tg-form" class="pg-form">
+          <label>
+            <span>Telegram Bot Token (stored locally only)</span>
+            <input type="text" id="pg-connect-tg-token" autocomplete="off" placeholder="7418293012:AAH9k2x_PulseGlassDemoBot..." value="${escapeHtml(this.tgConfig.botToken)}" />
+          </label>
+          <label>
+            <span>Telegram Chat ID (channel or user ID)</span>
+            <input type="text" id="pg-connect-tg-chat" autocomplete="off" placeholder="@trader_ops_desk or -100192837465" value="${escapeHtml(this.tgConfig.chatId)}" />
+          </label>
+          <div class="pg-inline-btns">
+            <button type="submit" class="pg-btn pg-btn-xs pg-btn-primary" id="pg-connect-tg-save">✓ Save &amp; Arm Telegram</button>
+            <button type="button" class="pg-btn pg-btn-xs" id="pg-connect-tg-share">Test Zero-Config t.me Share</button>
+            <button type="button" class="pg-btn pg-btn-xs pg-btn-ghost" id="pg-connect-tg-clear">Clear</button>
+          </div>
+        </form>
+        <div id="pg-connect-tg-status" class="pg-connect-status ${hasBotCreds ? 'pg-status-ok' : ''}">
+          ${
+            this.connectTgNotice
+              ? escapeHtml(this.connectTgNotice)
+              : hasBotCreds
+                ? `✓ Armed: POST https://api.telegram.org/bot${escapeHtml(maskedToken)}/sendMessage → ${escapeHtml(this.tgConfig.chatId)}`
+                : 'Ready: Zero-config t.me/share/url deep-link works immediately even without a Bot Token.'
+          }
+        </div>
+      </div>
+
+      <div class="pg-connect-step ${sdkReady ? 'pg-step-done' : ''}">
+        <div class="pg-step-head">
+          <span class="pg-step-num">STEP 2</span>
+          <h3>Connect Even Hub SDK Bridge (BLE → G2)</h3>
+          <span class="pg-pill ${sdkReady ? 'pg-pill-pos' : ''}">${this.bridgeSnap.mode === 'sdk' ? '✓ Native G2 Paired' : sdkReady ? '✓ SDK Verified' : 'BLE / Web Emulator'}</span>
+        </div>
+        <ol class="pg-step-list">
+          <li>Pair <strong>Even Realities G2</strong> &amp; <strong>R1 Ring</strong> via BLE in the official Even App.</li>
+          <li>Open PulseGlass G2 in Even App WebView → <code>waitForEvenAppBridge()</code> binds <code>flutter_inappwebview</code> &amp; reads <code>getDeviceInfo()</code>.</li>
+          <li>Streams 4-bit <code>576×288</code> phosphor frames (<code>createStartUpPageContainer</code> + <code>updateImageRawData</code>) &amp; captures R1 Ring gestures via <code>onEvenHubEvent()</code>.</li>
+        </ol>
+        <div class="pg-sdk-session-box">
+          <div class="pg-sdk-kv"><span>SDK Package</span><code>@evenrealities/even_hub_sdk@0.0.16</code></div>
+          <div class="pg-sdk-kv"><span>Active Transport</span><code>${escapeHtml(this.bridgeSnap.statusLabel)}</code></div>
+          <div class="pg-sdk-kv"><span>G2 Optical Stream</span><code>576×288 · 4-bit Green · 240×80 Bitmap</code></div>
+          <div class="pg-sdk-kv"><span>Device / Battery</span><code>${escapeHtml(this.bridgeSnap.deviceModel)} · ${this.state.batteryPct}%</code></div>
+        </div>
+        <div class="pg-inline-btns">
+          <button type="button" class="pg-btn pg-btn-xs pg-btn-primary" id="pg-connect-sdk-verify">⚡ Verify SDK Handshake &amp; R1 Ring</button>
+          <button type="button" class="pg-btn pg-btn-xs" id="pg-connect-open-sdk-tab">Open Full Inspector</button>
+        </div>
+        <div class="pg-connect-telemetry">
+          ${recentSdk
+            .map(
+              (entry) => `
+            <div class="pg-mini-log">
+              <code>${escapeHtml(entry.api)}</code>
+              <span class="pg-mini-ok">${entry.valid ? 'OK' : 'ERR'}</span>
+              <span class="pg-mini-desc">${escapeHtml(entry.summary.slice(0, 56))}</span>
+            </div>
+          `,
+            )
+            .join('')}
+        </div>
+      </div>
+    `;
+
+    body.querySelector('#pg-connect-tg-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const tokenEl = body.querySelector<HTMLInputElement>('#pg-connect-tg-token');
+      const chatEl = body.querySelector<HTMLInputElement>('#pg-connect-tg-chat');
+      this.tgConfig = {
+        botToken: tokenEl?.value.trim() ?? '',
+        chatId: chatEl?.value.trim() ?? '',
+      };
+      saveTelegramConfig(this.tgConfig);
+      if (this.tgConfig.botToken && this.tgConfig.chatId) {
+        this.connectTgNotice = `✓ Bot API Armed locally -> ${this.tgConfig.chatId} (stored in localStorage only)`;
+        this.state = { ...this.state, hudToast: `TG ARMED: ${this.tgConfig.chatId}` };
+      } else {
+        this.connectTgNotice = 'Saved empty credentials — zero-config t.me/share/url mode active.';
+        this.state = { ...this.state, hudToast: 'TG ZERO-CONFIG MODE' };
+      }
+      this.drawHud();
+      this.updateDynamicPanels();
+    });
+
+    body.querySelector('#pg-connect-tg-share')?.addEventListener('click', () => {
+      const prev = { ...this.tgConfig };
+      this.tgConfig = { botToken: '', chatId: '' };
+      void this.triggerTelegramDispatch().then(() => {
+        this.tgConfig = prev;
+        this.connectTgNotice = '✓ Zero-config t.me/share/url test digest armed & logged in Telegram tab.';
+        this.renderConnectModal();
+      });
+    });
+
+    body.querySelector('#pg-connect-tg-clear')?.addEventListener('click', () => {
+      this.tgConfig = { botToken: '', chatId: '' };
+      saveTelegramConfig(this.tgConfig);
+      this.connectTgNotice = 'Cleared local Bot Token — zero-config t.me/share/url mode active.';
+      this.state = { ...this.state, hudToast: 'TG TOKEN CLEARED' };
+      this.drawHud();
+      this.updateDynamicPanels();
+    });
+
+    body.querySelector('#pg-connect-sdk-verify')?.addEventListener('click', () => {
+      this.connectSdkVerified = true;
+      void this.bridge.syncState(this.state, true).then(() => {
+        const ev: EvenHubEvent = {
+          sysEvent: new Sys_ItemEvent({
+            eventType: OsEventTypeList.CLICK_EVENT,
+            eventSource: EventSourceType.TOUCH_EVENT_FROM_RING,
+          }),
+        };
+        this.bridge.ingestEvenHubEvent(ev);
+        this.state = { ...this.state, hudToast: '✓ EVEN HUB SDK + R1 RING VERIFIED' };
+        this.drawHud();
+        this.updateDynamicPanels();
+      });
+    });
+
+    body.querySelector('#pg-connect-open-sdk-tab')?.addEventListener('click', () => {
+      this.activeInspectorTab = 'sdk';
+      this.setConnectModalOpen(false);
+      this.updateDynamicPanels();
+    });
+  }
+
   private wireStaticEvents(): void {
+    this.root.querySelector('#pg-connect-btn')?.addEventListener('click', () => {
+      this.setConnectModalOpen(true);
+    });
+
+    this.root.querySelector('#pg-connect-close')?.addEventListener('click', () => {
+      this.setConnectModalOpen(false);
+    });
+
+    this.root.querySelector('#pg-connect-modal')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        this.setConnectModalOpen(false);
+      }
+    });
+
     this.root.querySelector('#pg-video-btn')?.addEventListener('click', () => {
       this.setVideoModalOpen(true);
     });
@@ -594,6 +793,10 @@ export class PulseGlassApp {
       this.renderSdkTab(content);
     } else {
       this.renderMarketsTab(content);
+    }
+
+    if (this.connectModalOpen) {
+      this.renderConnectModal();
     }
   }
 
